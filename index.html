@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<!-- v3.4.0 試作外殼：沒有任何密鑰。CSP：只准自己的程式、只准嵌 Google 的網頁。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v3.4.0 試作外殼</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header id="bar">
+  <b>試作外殼</b> 狀態：<span id="state">開啟中…</span>
+  <button id="clear" type="button">清掉外殼記住的試作資料</button>
+  <div id="dlbar"></div>
+  <details><summary>外殼紀錄</summary><div id="log"></div></details>
+</header>
+<noscript><p>這個頁面需要開啟 JavaScript。</p></noscript>
+<script src="config.js"></script>
+<script src="protocol.js"></script>
+<script src="spike-shell.js"></script>
+</body>
+</html>
