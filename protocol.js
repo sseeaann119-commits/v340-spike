@@ -21,7 +21,7 @@ function SpikeProtocolFactory_() {
 
   /** 系統網址 → 部署 ID 的最後 12 字（測試站／正式站分開用）；不是 /exec 網址 → '' */
   P.sidFromExecUrl = function (url) {
-    var m = /^https:\/\/script\.google\.com\/(?:a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/([A-Za-z0-9_-]+)\/exec$/.exec(String(url || ''));
+    var m = /^https:\/\/script\.google\.com\/(?:a\/macros\/[A-Za-z0-9.-]+|a\/[A-Za-z0-9.-]+\/macros|macros)\/s\/([A-Za-z0-9_-]+)\/exec$/.exec(String(url || ''));
     return m ? m[1].slice(-12) : '';
   };
   P.storeKey = function (app, sid, key) { return 'wrb1|' + app + '|' + sid + '|' + key; };
