@@ -1,9 +1,27 @@
-html, body { margin: 0; height: 100%; font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; background: #1F4E78; }
-body { display: flex; flex-direction: column; }
-#bar { background: #fff8e1; color: #1d2430; padding: 6px 10px; font-size: 14px; border-bottom: 2px solid #e0a800; }
-#bar button { font-size: 13px; margin-left: 8px; }
-#dlbar div { margin: 4px 0; padding: 4px 6px; background: #e6f4ea; border-radius: 6px; }
-#dlbar a { font-weight: bold; color: #0a5c2a; font-size: 15px; }
-#log { max-height: 120px; overflow: auto; font-size: 12px; }
-#log .bad { color: #b42318; }
-#app { flex: 1; border: 0; width: 100%; background: #fff; }
+/* 外殼頁（3.3.0 S7）：iframe 滿版；載入中、跳轉中的字在 iframe 後面 */
+html, body { margin: 0; padding: 0; height: 100%; background: #f3f5f8; overflow: hidden; }
+body { font-family: -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif; color: #1d2430; }
+#status { position: fixed; left: 0; right: 0; top: 40%; padding: 0 24px; text-align: center; font-size: 17px; line-height: 1.6; }
+#status a { color: #1F4E78; }
+.error { color: #b42318; }
+#app { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+/* 3.3.x 「加到主畫面」說明頁（#install）：可以捲動、圖解寬度跟著螢幕 */
+.hidden, [hidden] { display: none !important; }
+html.install, body.install { height: auto; overflow: auto; }
+#install { max-width: 520px; margin: 0 auto; padding: 20px 16px 40px; font-size: 17px; line-height: 1.6; }
+#install h1 { font-size: 22px; margin: 0 0 10px; color: #1F4E78; }
+#install h2 { font-size: 19px; margin: 24px 0 8px; }
+#install section { border-top: 1px solid #d9dee7; }
+#install ol { padding-left: 22px; margin: 0; }
+#install li { margin: 0 0 16px; }
+#install .pic { display: block; width: 100%; max-width: 360px; height: auto; margin: 8px 0 0; border: 1px solid #d9dee7; border-radius: 10px; background: #fff; }
+#install .warn { background: #fff4e0; color: #8a4b00; padding: 10px 12px; border-radius: 8px; }
+#install .ok { background: #e7f6ec; color: #1b6b35; padding: 10px 12px; border-radius: 8px; }
+#install button.primary, #install a.btn { display: inline-block; padding: 12px 24px; font-size: 18px; font-weight: bold; color: #fff; background: #1F4E78; border: 0; border-radius: 8px; text-decoration: none; }
+#install a.btn { margin-top: 12px; }
+/* 3.4.0：外殼上方的提示（設定不一致的紅字、下載列）；蓋在 iframe 上面 */
+#shellTop { position: fixed; left: 0; right: 0; top: 0; z-index: 10; }
+#shellTop .shellwarn { background: #fde2e1; color: #8a1c14; padding: 8px 12px; font-size: 15px; }
+#shellTop .dlbar { background: #fff4c2; color: #5c4400; padding: 8px 12px; font-size: 15px; }
+#shellTop .dlbar a { color: #1F4E78; font-weight: bold; }
+#shellTop .dlbar button { font-size: 15px; }

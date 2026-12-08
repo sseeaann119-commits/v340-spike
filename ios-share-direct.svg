@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="-apple-system, PingFang TC, Noto Sans TC, sans-serif">
+  <title>iPhone Safari：下方工具列直接按「分享」</title>
+  <rect x="0" y="0" width="360" height="220" fill="#ffffff"/>
+  <rect x="20" y="20" width="320" height="100" rx="10" fill="#eef2f7"/>
+  <text x="180" y="76" font-size="16" fill="#667085" text-anchor="middle">工地填報（網頁）</text>
+  <text x="180" y="143" font-size="15" fill="#d92d20" text-anchor="middle" font-weight="bold">按這個「分享」</text>
+  <rect x="0" y="152" width="360" height="68" fill="#f6f6f8"/>
+  <line x1="0" y1="152" x2="360" y2="152" stroke="#d0d5dd"/>
+  <polyline points="46,174 36,186 46,198" fill="none" stroke="#1a73e8" stroke-width="3"/>
+  <polyline points="96,174 106,186 96,198" fill="none" stroke="#1a73e8" stroke-width="3"/>
+  <g transform="translate(180,187)">
+    <circle r="27" fill="none" stroke="#d92d20" stroke-width="4"/>
+    <rect x="-10" y="-6" width="20" height="18" rx="2" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+    <line x1="0" y1="-16" x2="0" y2="4" stroke="#1a73e8" stroke-width="2.5"/>
+    <polyline points="-6,-10 0,-16 6,-10" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+  </g>
+  <rect x="245" y="177" width="22" height="20" rx="3" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+  <rect x="300" y="175" width="24" height="24" rx="4" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+</svg>

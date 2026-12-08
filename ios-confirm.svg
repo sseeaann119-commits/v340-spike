@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 244" width="360" height="244" font-family="-apple-system, PingFang TC, Noto Sans TC, sans-serif">
+  <title>iPhone「加入主畫面」畫面：「以網頁 App 打開」打開（綠色），按右上角「加入」</title>
+  <rect x="0" y="0" width="360" height="244" fill="#f2f2f7"/>
+  <text x="24" y="34" font-size="16" fill="#1a73e8">取消</text>
+  <text x="180" y="34" font-size="16" fill="#1d2430" text-anchor="middle" font-weight="bold">加入主畫面</text>
+  <rect x="290" y="12" width="56" height="32" rx="8" fill="none" stroke="#d92d20" stroke-width="3"/>
+  <text x="318" y="34" font-size="16" fill="#1a73e8" text-anchor="middle" font-weight="bold">加入</text>
+  <rect x="16" y="60" width="328" height="80" rx="12" fill="#ffffff"/>
+  <rect x="30" y="72" width="56" height="56" rx="12" fill="#1F4E78"/>
+  <text x="58" y="107" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">出工</text>
+  <text x="100" y="98" font-size="16" fill="#1d2430">工地填報</text>
+  <text x="100" y="122" font-size="12" fill="#667085">upower-site-entry.github.io</text>
+  <rect x="16" y="156" width="328" height="56" rx="12" fill="#ffffff" stroke="#d92d20" stroke-width="2"/>
+  <text x="32" y="190" font-size="16" fill="#1d2430">以網頁 App 打開</text>
+  <rect x="272" y="168" width="56" height="32" rx="16" fill="#34c759"/>
+  <circle cx="312" cy="184" r="14" fill="#ffffff"/>
+  <text x="180" y="234" font-size="13" fill="#d92d20" text-anchor="middle" font-weight="bold">要是綠色（打開），再按右上角「加入」</text>
+</svg>

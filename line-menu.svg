@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="-apple-system, PingFang TC, Noto Sans TC, sans-serif">
+  <title>LINE 內建瀏覽器：按右上角「⋯」，再按「用預設瀏覽器開啟」</title>
+  <rect x="0" y="0" width="360" height="220" fill="#ffffff"/>
+  <rect x="0" y="0" width="360" height="52" fill="#f6f6f8"/>
+  <line x1="16" y1="18" x2="32" y2="34" stroke="#1d2430" stroke-width="2.5"/><line x1="32" y1="18" x2="16" y2="34" stroke="#1d2430" stroke-width="2.5"/>
+  <text x="180" y="32" font-size="15" fill="#1d2430" text-anchor="middle">工地填報</text>
+  <circle cx="330" cy="26" r="18" fill="none" stroke="#d92d20" stroke-width="3"/>
+  <circle cx="322" cy="26" r="2.5" fill="#1d2430"/><circle cx="330" cy="26" r="2.5" fill="#1d2430"/><circle cx="338" cy="26" r="2.5" fill="#1d2430"/>
+  <text x="310" y="72" font-size="13" fill="#d92d20" text-anchor="end" font-weight="bold">① 按右上角「⋯」</text>
+  <rect x="40" y="84" width="300" height="122" rx="12" fill="#ffffff" stroke="#d0d5dd"/>
+  <text x="58" y="114" font-size="15" fill="#1d2430">分享</text>
+  <text x="58" y="144" font-size="15" fill="#1d2430">複製連結</text>
+  <rect x="46" y="156" width="288" height="36" rx="8" fill="#fde7e7" stroke="#d92d20" stroke-width="2"/>
+  <text x="58" y="180" font-size="15" fill="#1d2430" font-weight="bold">② 用預設瀏覽器開啟</text>
+</svg>

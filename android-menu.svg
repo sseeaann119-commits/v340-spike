@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" font-family="-apple-system, PingFang TC, Noto Sans TC, sans-serif">
+  <title>Android Chrome：按右上角「⋮」，再按「加到主畫面」或「安裝應用程式」</title>
+  <rect x="0" y="0" width="360" height="240" fill="#ffffff"/>
+  <rect x="0" y="0" width="360" height="52" fill="#f1f3f4"/>
+  <rect x="12" y="10" width="290" height="32" rx="16" fill="#e4e7ec"/>
+  <text x="157" y="31" font-size="13" fill="#475467" text-anchor="middle">upower-site-entry.github.io</text>
+  <circle cx="334" cy="26" r="18" fill="none" stroke="#d92d20" stroke-width="3"/>
+  <circle cx="334" cy="18" r="2.5" fill="#1d2430"/><circle cx="334" cy="26" r="2.5" fill="#1d2430"/><circle cx="334" cy="34" r="2.5" fill="#1d2430"/>
+  <text x="314" y="70" font-size="13" fill="#d92d20" text-anchor="end" font-weight="bold">① 按右上角「⋮」</text>
+  <rect x="130" y="80" width="220" height="150" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+  <text x="146" y="108" font-size="15" fill="#1d2430">新分頁</text>
+  <text x="146" y="138" font-size="15" fill="#1d2430">書籤</text>
+  <rect x="136" y="150" width="208" height="34" rx="6" fill="#fde7e7" stroke="#d92d20" stroke-width="2"/>
+  <text x="146" y="173" font-size="15" fill="#1d2430" font-weight="bold">② 加到主畫面</text>
+  <text x="146" y="214" font-size="13" fill="#667085">（有的手機寫「安裝應用程式」）</text>
+</svg>

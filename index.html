@@ -2,22 +2,26 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<!-- v3.4.0 試作外殼：沒有任何密鑰。CSP：只准自己的程式、只准嵌 Google 的網頁。 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v3.4.0 試作外殼</title>
+<!-- 3.3.0 S7 外殼頁（規格 §D.4；3.4.0 起也代記登入，protocol.js＝訊息協定）：只放系統網址、名稱、圖示，沒有任何密鑰。frame-src 只准 Google；script-src 只准自己和 Google（問模式用的 JSONP）。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="工地填報">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1F4E78">
+<meta name="format-detection" content="telephone=no">
+<title>工地填報</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="shell.css">
 </head>
 <body>
-<header id="bar">
-  <b>試作外殼</b> 狀態：<span id="state">開啟中…</span>
-  <button id="clear" type="button">清掉外殼記住的試作資料</button>
-  <div id="dlbar"></div>
-  <details><summary>外殼紀錄</summary><div id="log"></div></details>
-</header>
-<noscript><p>這個頁面需要開啟 JavaScript。</p></noscript>
+<div id="status" role="status">開啟中…</div>
+<noscript><p class="error">這個頁面需要開啟 JavaScript。</p></noscript>
 <script src="config.js"></script>
 <script src="protocol.js"></script>
-<script src="spike-shell.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>
