@@ -6,6 +6,7 @@
  *  3. 用 JSONP 問伺服器現在的模式（<exec>?app=shellmode&cb=…，最多等 4 秒）：
  *     redirect → 馬上跳轉（不記住）；iframe → 內嵌；問不到 → 也試內嵌（照一般規則）。
  *  4. 內嵌：iframe 網址帶這次的隨機 nonce；等內層送 wr-ready 最多 12 秒，逾時 → 跳轉（不記住）。
+ *     2026-12-10：第 10 秒還沒收到 → 上方顯示「連線較慢，系統還在開啟中，請稍候…」（只是提示，不重載）；收到 wr-ready、跳轉、#install 都會拿掉。
  *     內層送 wr-fallback → 跳轉並記住（7 天內直接跳轉）。wr-title → 改外殼標題。
  *  訊息只收：來源 https://<x>.googleusercontent.com、event.source 是這個 iframe、n＝這次的 nonce、種類在白名單。
  *  3.3.x 加到主畫面（2026-12-04，反對意見 #1、#2、#5、#7）：
@@ -30,7 +31,7 @@
 (function (win) {
   'use strict';
   var OLD_KEY = 'wr-mode';   // 3.3.x 的跳轉記號（只有助理、沒分站）
-  var READY_MS = 12000, MODE_MS = 4000, REMEMBER_MS = 7 * 86400000, DL_KEEP_MS = 10 * 60000;
+  var READY_MS = 12000, SLOW_MS = 10000, MODE_MS = 4000, REMEMBER_MS = 7 * 86400000, DL_KEEP_MS = 10 * 60000;
 
   function start(opt) {
     opt = opt || {};
@@ -42,7 +43,7 @@
     var nav = opt.nav || function (u) { win.location.replace(u); };
     var reload = opt.reload || function () { win.location.reload(); };
     var status = doc.getElementById('status');
-    var left = false, frame = null, nonce = '', readyTimer = null, installUi = null, installEvent = null, core = null;
+    var left = false, frame = null, nonce = '', readyTimer = null, slowTimer = null, installUi = null, installEvent = null, core = null;
 
     // Android Chrome 的「安裝」：一開始就聽（事件可能比安裝頁早到），留著等使用者按
     win.addEventListener('beforeinstallprompt', function (e) {
@@ -115,6 +116,7 @@
       if (left) return;
       left = true;
       if (readyTimer) cancel(readyTimer);
+      slowOff();
       win.removeEventListener('message', onMessage);
       say('正在改用系統網址打開…');
       var a = doc.createElement('a');
@@ -123,6 +125,20 @@
       status.appendChild(a);
       console.warn('[shell] 改用跳轉：' + why);
       nav(leaveUrl);
+    }
+
+    // ---- 2026-12-10「連線較慢」提示：只是提示，不重載（第 12 秒的跳轉照舊）
+    function slowOn() {
+      slowTimer = null;
+      var b = doc.createElement('div');
+      b.id = 'slowHint'; b.setAttribute('role', 'status');
+      b.textContent = '連線較慢，系統還在開啟中，請稍候…';
+      doc.body.appendChild(b);
+    }
+    function slowOff() {
+      if (slowTimer) { cancel(slowTimer); slowTimer = null; }
+      var b = doc.getElementById('slowHint');
+      if (b) b.parentNode.removeChild(b);
     }
 
     function newNonce() {
@@ -192,6 +208,7 @@
       if (!d) return;
       if (d.type === 'wr-ready') {
         if (readyTimer) { cancel(readyTimer); readyTimer = null; }
+        slowOff();
         doc.body.className = 'ready';
       } else if (d.type === 'wr-fallback') {
         remember(String(d.reason));
@@ -223,6 +240,7 @@
       frame.src = cfg.execUrl + '?app=' + app + '&shell=1&n=' + nonce + '&b=1' + (app === 'site' ? hs : '');
       doc.body.appendChild(frame);
       readyTimer = later(function () { readyTimer = null; leave('等 12 秒沒有收到 wr-ready'); }, READY_MS);
+      slowTimer = later(slowOn, SLOW_MS);
     }
 
     // JSONP：問伺服器 SHELL_MODE；4 秒沒回或載入失敗 → done(null)
@@ -254,6 +272,7 @@
       if (installUi) return;
       left = true;
       if (readyTimer) { cancel(readyTimer); readyTimer = null; }
+      slowOff();
       win.removeEventListener('message', onMessage);
       if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
       frame = null;

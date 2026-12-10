@@ -25,3 +25,5 @@ html.install, body.install { height: auto; overflow: auto; }
 #shellTop .dlbar { background: #fff4c2; color: #5c4400; padding: 8px 12px; font-size: 15px; }
 #shellTop .dlbar a { color: #1F4E78; font-weight: bold; }
 #shellTop .dlbar button { font-size: 15px; }
+/* 2026-12-10：「連線較慢」提示（第 10 秒還沒開好）；蓋在 iframe 上面 */
+#slowHint { position: fixed; left: 0; right: 0; top: 0; z-index: 11; background: #fff4c2; color: #5c4400; padding: 10px 12px; font-size: 16px; text-align: center; }
